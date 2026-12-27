@@ -332,6 +332,12 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 .plan .p-flag--hot{background:#0a0a0a;color:#fff}
 .planos-note{margin:38px 0 0;color:var(--bone2);font-size:15px;line-height:1.7;max-width:64em}
 .planos-note b{color:var(--bone)}
+/* respiro + divisor antes do 05: fecha os planos, abre a frase */
+#planos{padding-bottom:clamp(72px,10vh,110px)}
+.divisor-frase{display:flex;align-items:center;gap:18px;margin-top:clamp(48px,7vh,72px)}
+.divisor-frase::before,.divisor-frase::after{content:"";flex:1;height:1px;background:var(--line)}
+.divisor-frase i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--abyss);
+  border:3px solid var(--river);box-shadow:0 0 0 6px rgba(10,10,10,.1)}
 @media (max-width:920px){
   .planos-intro{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr;align-items:stretch;gap:34px}
@@ -340,7 +346,7 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 }
 
 /* ---------- contato: a frase ---------- */
-#contato{background:
+#contato{padding-top:clamp(96px,13vh,150px);background:
   radial-gradient(70% 60% at 50% 115%,rgba(10,10,10,.08),transparent 62%),
   linear-gradient(180deg,var(--abyss),#efefef)}
 .frase{
@@ -780,6 +786,8 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
       </div>
 
       <p class="planos-note rv">A mensalidade não é aluguel de link: é o que mantém o site <b>no ar, atualizado e cuidado</b> — hospedagem, manutenção, ajustes e suporte direto comigo no WhatsApp. Em qualquer plano, <b>a prévia vem antes e é sem compromisso</b>: você vê a cara do site funcionando no teu celular e só então decide. O valor final dos planos Profissional e Premium depende do tamanho do negócio — a gente fecha isso na conversa, sem surpresa.</p>
+
+      <div class="divisor-frase rv" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
