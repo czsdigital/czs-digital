@@ -140,8 +140,9 @@ h1 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ticker */
-.ticker{border-block:1px solid var(--line);overflow:hidden;padding:15px 0;background:rgba(10,10,10,.02)}
+.ticker{position:relative;border-block:1px solid var(--line);overflow:hidden;padding:15px 0;background:rgba(10,10,10,.02)}
 .ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
+.ticker-half{display:flex;flex:none}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker-track span{display:inline-flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;
   font-family:"JetBrains Mono";font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--bone2)}
@@ -445,6 +446,16 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
   .chapter .where{display:none}
 }
 @media (max-width:640px){
+  /* marquee recolhido das bordas: pílula inset + fade nas pontas,
+     nenhuma palavra é fatiada rente à tela */
+  .ticker{margin:16px var(--pad) 0;border:1px solid var(--line);border-radius:999px;padding:13px 0}
+  .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+  .ticker::before{left:0;border-radius:999px 0 0 999px;
+    background:linear-gradient(90deg,#fafafa 22%,rgba(250,250,250,0))}
+  .ticker::after{right:0;border-radius:0 999px 999px 0;
+    background:linear-gradient(270deg,#fafafa 22%,rgba(250,250,250,0))}
+  .ticker-half{padding-left:48px}
+  .ticker-track span{gap:22px;padding-right:22px;font-size:11.5px;letter-spacing:.22em}
   .sticky-cta.show{display:block;animation:ctaIn .45s cubic-bezier(.16,.84,.24,1)}
   .head-nav .btn{display:none}
   .mega{font-size:26vw}
@@ -868,7 +879,7 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
 
   /* ticker */
   var items = ["Às margens do Juruá","Sites para comércio local","Planos a partir de R$ 100/mês","Quanto mais alto, mais premium","Agendamento no WhatsApp","Catálogo com pedido rápido","Prévia sem compromisso","@atende.czs"];
-  var half = items.map(function(t){return "<span>"+t+" <i>✦</i></span>";}).join("");
+  var half = '<div class="ticker-half">' + items.map(function(t){return "<span>"+t+" <i>✦</i></span>";}).join("") + "</div>";
   document.getElementById("tickerTrack").innerHTML = half + half;
 
   /* manifesto: palavra por palavra */
