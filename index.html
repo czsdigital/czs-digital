@@ -249,6 +249,87 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 }
 .chip:hover{background:rgba(10,10,10,.12);transform:translateY(-2px)}
 
+/* ---------- planos: quanto mais alto, mais premium ---------- */
+#planos{background:linear-gradient(180deg,var(--abyss),var(--deep) 55%,var(--abyss));overflow:clip}
+.planos-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,80px);align-items:end}
+.planos-intro p{margin:0;color:var(--bone2);line-height:1.7;font-size:16.5px;max-width:30em}
+.planos-intro p b{color:var(--bone)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);
+  align-items:end;margin-top:clamp(44px,7vh,72px)}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid rgba(10,10,10,.28);
+  border-radius:26px;padding:clamp(24px,3vw,36px);background:#fff;
+  transition:transform .45s cubic-bezier(.16,.84,.24,1),box-shadow .45s}
+.plan:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(10,10,10,.45)}
+.plan .lvl{display:flex;align-items:flex-end;gap:5px;height:22px}
+.plan .lvl i{display:block;width:9px;background:rgba(10,10,10,.18);border-radius:3px}
+.plan .lvl i:nth-child(1){height:8px}.plan .lvl i:nth-child(2){height:15px}.plan .lvl i:nth-child(3){height:22px}
+.plan[data-nivel="1"] .lvl i:nth-child(1),
+.plan[data-nivel="2"] .lvl i:nth-child(-n+2),
+.plan[data-nivel="3"] .lvl i{background:currentColor}
+.plan .p-kicker{margin-top:20px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bone2)}
+.plan h3{margin:10px 0 0;font-family:"Unbounded";font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.plan[data-nivel="1"] h3{font-size:clamp(22px,2.4vw,30px);font-weight:500}
+.plan[data-nivel="2"] h3{font-size:clamp(26px,3vw,38px)}
+.plan[data-nivel="3"] h3{font-size:clamp(32px,3.8vw,50px);font-weight:900}
+.plan .p-cara{margin:12px 0 0;color:var(--bone2);line-height:1.6;font-size:15.5px}
+.plan .p-cara b{color:var(--bone)}
+/* mini-prévia: a cara do site em cada nível */
+.mock{margin-top:24px;border:1px solid rgba(10,10,10,.22);border-radius:14px;overflow:hidden;background:#fafafa}
+.mock-bar{display:flex;gap:5px;padding:9px 12px;border-bottom:1px solid rgba(10,10,10,.14)}
+.mock-bar i{width:8px;height:8px;border-radius:50%;background:rgba(10,10,10,.28)}
+.mock-body{padding:16px;min-height:118px;display:flex;flex-direction:column;gap:9px}
+.mock .m-title{font-family:"Unbounded";font-weight:700;line-height:1.15}
+.mock .m-line{height:7px;border-radius:99px;background:rgba(10,10,10,.22)}
+.mock .m-btn{align-self:flex-start;margin-top:auto;border-radius:999px;background:#0a0a0a;color:#fff;
+  font-size:11px;font-weight:700;padding:7px 14px}
+.plan[data-nivel="1"] .m-title{font-size:15px;font-weight:500}
+.plan[data-nivel="1"] .m-line{width:62%}
+.plan[data-nivel="2"] .mock{background:linear-gradient(160deg,#f0f0f0,#fff)}
+.plan[data-nivel="2"] .m-title{font-size:19px}
+.plan[data-nivel="2"] .m-rows{display:flex;gap:8px}
+.plan[data-nivel="2"] .m-rows i{flex:1;height:34px;border-radius:9px;background:rgba(10,10,10,.14)}
+.plan[data-nivel="2"] .m-rows i:nth-child(2){background:#0a0a0a}
+.plan[data-nivel="3"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a;
+  box-shadow:0 44px 80px -40px rgba(10,10,10,.65)}
+.plan[data-nivel="3"] .p-kicker{color:rgba(255,255,255,.62)}
+.plan[data-nivel="3"] .p-cara{color:rgba(255,255,255,.72)}
+.plan[data-nivel="3"] .p-cara b{color:#fff}
+.plan[data-nivel="3"] .mock{border-color:rgba(255,255,255,.3);
+  background:radial-gradient(120% 130% at 85% -10%,rgba(255,255,255,.34),transparent 55%),#141414}
+.plan[data-nivel="3"] .mock-bar{border-bottom-color:rgba(255,255,255,.18)}
+.plan[data-nivel="3"] .mock-bar i{background:rgba(255,255,255,.45)}
+.plan[data-nivel="3"] .m-title{font-size:24px;font-weight:900;color:#fff}
+.plan[data-nivel="3"] .m-title em{font-style:normal;color:#0a0a0a;background:#fff;padding:0 .16em}
+.plan[data-nivel="3"] .m-line{background:rgba(255,255,255,.4);width:72%}
+.plan[data-nivel="3"] .m-btn{background:#fff;color:#0a0a0a}
+.plan ul{list-style:none;margin:24px 0 0;padding:0}
+.plan li{display:flex;gap:11px;padding:8px 0;font-size:15px;line-height:1.5;align-items:baseline}
+.plan li::before{content:"—";font-weight:800;flex:none}
+.plan li b{font-weight:800}
+.plan .p-price{margin-top:auto;padding-top:28px}
+.plan .p-from{font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone3)}
+.plan[data-nivel="3"] .p-from{color:rgba(255,255,255,.55)}
+.plan .p-val{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.plan .p-val strong{font-family:"Unbounded";font-weight:900;line-height:1}
+.plan[data-nivel="1"] .p-val strong{font-size:38px;font-weight:700}
+.plan[data-nivel="2"] .p-val strong{font-size:48px}
+.plan[data-nivel="3"] .p-val strong{font-size:60px}
+.plan .p-val span{color:var(--bone2);font-weight:600}
+.plan[data-nivel="3"] .p-val span{color:rgba(255,255,255,.65)}
+.plan .p-cta{margin-top:20px;width:100%}
+.plan[data-nivel="3"] .p-cta{background:#fff;color:#0a0a0a}
+.plan[data-nivel="3"] .p-cta:hover{box-shadow:0 18px 38px -16px rgba(255,255,255,.4)}
+.plan .p-flag{position:absolute;top:-15px;right:22px;background:#fff;color:#0a0a0a;
+  border:1px solid #0a0a0a;border-radius:999px;padding:7px 15px;
+  font-family:"JetBrains Mono";font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.planos-note{margin:26px 0 0;color:var(--bone2);font-size:15px;line-height:1.65}
+.planos-note b{color:var(--bone)}
+@media (max-width:920px){
+  .planos-intro{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;align-items:stretch}
+  .plan[data-nivel="3"]{margin-top:14px}
+}
+
 /* ---------- contato: a frase ---------- */
 #contato{background:
   radial-gradient(70% 60% at 50% 115%,rgba(10,10,10,.08),transparent 62%),
@@ -382,6 +463,7 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
     <nav class="head-nav" aria-label="Principal">
       <a href="#manifesto">Manifesto</a>
       <a href="#rio">O rio</a>
+      <a href="#planos">Planos</a>
       <a class="btn btn-river" href="#contato">Pedir prévia</a>
     </nav>
   </div>
@@ -577,10 +659,104 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
     </div>
   </section>
 
+  <!-- PLANOS -->
+  <section id="planos">
+    <div class="wrap">
+      <div class="chapter rv"><span class="no">04</span><span class="name">Planos</span><span class="rule"></span><span class="where">o nível do rio sobe</span></div>
+      <div class="planos-intro">
+        <h2 class="rv">Quanto mais alto o plano,<br><em>mais premium a cara.</em></h2>
+        <p class="rv d1">Todo plano já nasce com a identidade do teu negócio — nada de modelo pronto. O que muda é <b>o nível da presença</b>: do visual limpo e direto até o site cinematográfico, com movimento e interação de marca grande.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan rv" data-nivel="1">
+          <span class="lvl" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="p-kicker">Nível 01 · pra começar bem</span>
+          <h3>Essencial</h3>
+          <p class="p-cara">Cara boa, <b>limpa e direta</b>. O cliente entende o que você faz e chama no WhatsApp em segundos.</p>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-body">
+              <span class="m-title">Teu negócio</span>
+              <span class="m-line"></span>
+              <span class="m-btn">Chamar no WhatsApp</span>
+            </div>
+          </div>
+          <ul>
+            <li>Site de uma página com a tua identidade</li>
+            <li>Serviços, horários e localização</li>
+            <li>Botão direto pro teu WhatsApp</li>
+            <li>Link pronto pra bio do Instagram</li>
+          </ul>
+          <div class="p-price">
+            <span class="p-val"><strong>R$ 100</strong><span>/mês</span></span>
+            <button class="btn btn-line p-cta" data-plano="Essencial (R$ 100/mês)">Quero o Essencial</button>
+          </div>
+        </article>
+
+        <article class="plan rv d1" data-nivel="2">
+          <span class="lvl" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="p-kicker">Nível 02 · presença que vende</span>
+          <h3>Profissional</h3>
+          <p class="p-cara">Visual <b>marcante, com movimento</b>. Banner animado, seções sob medida e o cliente já chega com o pedido ou horário escolhido.</p>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-body">
+              <span class="m-title">Teu negócio ✦</span>
+              <span class="m-rows"><i></i><i></i><i></i></span>
+              <span class="m-btn">Agendar / pedir</span>
+            </div>
+          </div>
+          <ul>
+            <li><b>Tudo do Essencial</b></li>
+            <li>Agendamento <b>ou</b> catálogo com pedido rápido</li>
+            <li>Banner em movimento e galeria de fotos</li>
+            <li>Seções montadas pro teu jeito de vender</li>
+          </ul>
+          <div class="p-price">
+            <span class="p-from">a partir de</span>
+            <span class="p-val"><strong>R$ 180</strong><span>/mês</span></span>
+            <button class="btn btn-river p-cta" data-plano="Profissional (a partir de R$ 180/mês)">Quero o Profissional</button>
+          </div>
+        </article>
+
+        <article class="plan rv d2" data-nivel="3">
+          <span class="p-flag">Cara de capital</span>
+          <span class="lvl" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="p-kicker">Nível 03 · o topo do rio</span>
+          <h3>Premium</h3>
+          <p class="p-cara">O site <b>mais bonito da cidade</b>: cinematográfico, interativo, feito pra impressionar antes mesmo do cliente ler o preço.</p>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-body">
+              <span class="m-title">TEU <em>NEGÓCIO</em></span>
+              <span class="m-line"></span>
+              <span class="m-btn">Experiência completa →</span>
+            </div>
+          </div>
+          <ul>
+            <li><b>Tudo do Profissional</b></li>
+            <li>Agendamento <b>e</b> catálogo juntos</li>
+            <li>Animações e interações sob medida — efeitos, 3D, o que o negócio pedir</li>
+            <li>Visual exclusivo, nível marca grande</li>
+            <li>Prioridade nos ajustes e novidades</li>
+          </ul>
+          <div class="p-price">
+            <span class="p-from">a partir de</span>
+            <span class="p-val"><strong>R$ 300</strong><span>/mês</span></span>
+            <button class="btn p-cta" data-plano="Premium (a partir de R$ 300/mês)">Quero o Premium</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="planos-note rv">Em qualquer plano, <b>a prévia vem antes e é sem compromisso</b>: você vê a cara do site funcionando no teu celular e só então decide. O valor final dos planos Profissional e Premium depende do tamanho do negócio — a gente fecha isso na conversa, sem surpresa.</p>
+    </div>
+  </section>
+
   <!-- CONTATO: A FRASE -->
   <section id="contato">
     <div class="wrap">
-      <div class="chapter rv"><span class="no">04</span><span class="name">A frase</span><span class="rule"></span><span class="where">completa e manda</span></div>
+      <div class="chapter rv"><span class="no">05</span><span class="name">A frase</span><span class="rule"></span><span class="where">completa e manda</span></div>
 
       <p class="frase rv">
         Oi, Renato. Eu sou
@@ -617,7 +793,7 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
   <!-- NOTAS -->
   <section id="notas" style="padding-top:clamp(56px,9vh,96px)">
     <div class="wrap">
-      <div class="chapter rv"><span class="no">05</span><span class="name">Notas de margem</span><span class="rule"></span><span class="where">perguntas diretas</span></div>
+      <div class="chapter rv"><span class="no">06</span><span class="name">Notas de margem</span><span class="rule"></span><span class="where">perguntas diretas</span></div>
       <div class="notas">
         <article class="nota rv">
           <span class="n-no">Nota 01</span>
@@ -667,7 +843,7 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ticker */
-  var items = ["Às margens do Juruá","Sites para comércio local","Agendamento no WhatsApp","Catálogo com pedido rápido","Prévia sem compromisso","@atende.czs"];
+  var items = ["Às margens do Juruá","Sites para comércio local","Planos a partir de R$ 100/mês","Quanto mais alto, mais premium","Agendamento no WhatsApp","Catálogo com pedido rápido","Prévia sem compromisso","@atende.czs"];
   var half = items.map(function(t){return "<span>"+t+" <i>✦</i></span>";}).join("");
   document.getElementById("tickerTrack").innerHTML = half + half;
 
@@ -772,7 +948,8 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
       extra = document.getElementById("extra"),
       note = document.getElementById("sendNote"),
       queroBtns = Array.prototype.slice.call(document.querySelectorAll(".quero")),
-      quero = "um site pro meu negócio";
+      quero = "um site pro meu negócio",
+      plano = "";
 
   function fitInput(el){
     var len = Math.max(el.value.length, el.placeholder.length);
@@ -795,6 +972,15 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
   queroBtns.forEach(function(b){
     b.addEventListener("click", function(){ setQuero(b.dataset.val); });
   });
+  document.querySelectorAll("[data-plano]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      plano = btn.dataset.plano;
+      note.innerHTML = "Plano <b>" + plano + "</b> anotado na frase — completa teu nome e o negócio e manda.";
+      note.classList.remove("warn");
+      document.getElementById("contato").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      setTimeout(function(){ nome.focus({preventScroll:true}); }, reduced ? 60 : 750);
+    });
+  });
   document.querySelectorAll(".chip[data-quero]").forEach(function(chip){
     chip.addEventListener("click", function(){
       setQuero(chip.dataset.quero);
@@ -808,6 +994,7 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
       ", tenho " + negocio.value.trim() +
       " aqui em Cruzeiro do Sul e quero " + quero +
       ". Pode me mostrar uma prévia sem compromisso?";
+    if(plano) msg += "\n\nPlano que me interessou: " + plano + ".";
     var e = extra.value.trim();
     if(e) msg += "\n\nSobre o negócio: " + e;
     return msg;
