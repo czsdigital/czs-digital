@@ -254,10 +254,10 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 .planos-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,80px);align-items:end}
 .planos-intro p{margin:0;color:var(--bone2);line-height:1.7;font-size:16.5px;max-width:30em}
 .planos-intro p b{color:var(--bone)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);
-  align-items:end;margin-top:clamp(44px,7vh,72px)}
-.plan{position:relative;display:flex;flex-direction:column;border:1px solid rgba(10,10,10,.28);
-  border-radius:26px;padding:clamp(24px,3vw,36px);background:#fff;
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);
+  align-items:end;margin-top:clamp(52px,8vh,80px)}
+.plan{position:relative;container-type:inline-size;display:flex;flex-direction:column;border:1px solid rgba(10,10,10,.28);
+  border-radius:26px;padding:clamp(28px,3vw,38px) clamp(24px,3vw,36px) clamp(34px,3.6vw,46px);background:#fff;
   transition:transform .45s cubic-bezier(.16,.84,.24,1),box-shadow .45s}
 .plan:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(10,10,10,.45)}
 .plan .lvl{display:flex;align-items:flex-end;gap:5px;height:22px}
@@ -302,32 +302,40 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 .plan[data-nivel="3"] .m-title em{font-style:normal;color:#0a0a0a;background:#fff;padding:0 .16em}
 .plan[data-nivel="3"] .m-line{background:rgba(255,255,255,.4);width:72%}
 .plan[data-nivel="3"] .m-btn{background:#fff;color:#0a0a0a}
-.plan ul{list-style:none;margin:24px 0 0;padding:0}
-.plan li{display:flex;gap:11px;padding:8px 0;font-size:15px;line-height:1.5;align-items:baseline}
+.plan[data-nivel="2"]{border:2px solid #0a0a0a;box-shadow:0 30px 56px -36px rgba(10,10,10,.5)}
+.plan ul{list-style:none;margin:26px 0 0;padding:0 0 30px}
+.plan li{display:flex;gap:11px;padding:9px 0;font-size:15px;line-height:1.55;align-items:baseline}
 .plan li::before{content:"—";font-weight:800;flex:none}
 .plan li b{font-weight:800}
-.plan .p-price{margin-top:auto;padding-top:28px}
+.plan .p-price{margin-top:auto;padding-top:28px;border-top:1px solid rgba(10,10,10,.16)}
+.plan[data-nivel="3"] .p-price{border-top-color:rgba(255,255,255,.22)}
+.plan .p-cover{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--bone2)}
+.plan .p-cover b{color:var(--bone)}
+.plan[data-nivel="3"] .p-cover{color:rgba(255,255,255,.72)}
+.plan[data-nivel="3"] .p-cover b{color:#fff}
 .plan .p-from{font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone3)}
 .plan[data-nivel="3"] .p-from{color:rgba(255,255,255,.55)}
-.plan .p-val{display:flex;align-items:baseline;gap:8px;margin-top:6px}
-.plan .p-val strong{font-family:"Unbounded";font-weight:900;line-height:1}
-.plan[data-nivel="1"] .p-val strong{font-size:38px;font-weight:700}
-.plan[data-nivel="2"] .p-val strong{font-size:48px}
-.plan[data-nivel="3"] .p-val strong{font-size:60px}
-.plan .p-val span{color:var(--bone2);font-weight:600}
+.plan .p-val{display:flex;flex-wrap:nowrap;align-items:baseline;gap:6px;margin-top:6px;white-space:nowrap}
+.plan .p-val strong{font-family:"Unbounded";font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.plan[data-nivel="1"] .p-val strong{font-size:min(38px,11cqi);font-weight:700}
+.plan[data-nivel="2"] .p-val strong{font-size:min(48px,12.5cqi)}
+.plan[data-nivel="3"] .p-val strong{font-size:min(60px,14cqi)}
+.plan .p-val span{color:var(--bone2);font-weight:600;white-space:nowrap;flex:none}
 .plan[data-nivel="3"] .p-val span{color:rgba(255,255,255,.65)}
 .plan .p-cta{margin-top:20px;width:100%}
 .plan[data-nivel="3"] .p-cta{background:#fff;color:#0a0a0a}
 .plan[data-nivel="3"] .p-cta:hover{box-shadow:0 18px 38px -16px rgba(255,255,255,.4)}
-.plan .p-flag{position:absolute;top:-15px;right:22px;background:#fff;color:#0a0a0a;
+.plan .p-flag{position:absolute;top:-15px;right:22px;background:#fff;color:#0a0a0a;z-index:2;
   border:1px solid #0a0a0a;border-radius:999px;padding:7px 15px;
   font-family:"JetBrains Mono";font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
-.planos-note{margin:26px 0 0;color:var(--bone2);font-size:15px;line-height:1.65}
+.plan .p-flag--hot{background:#0a0a0a;color:#fff}
+.planos-note{margin:38px 0 0;color:var(--bone2);font-size:15px;line-height:1.7;max-width:64em}
 .planos-note b{color:var(--bone)}
 @media (max-width:920px){
   .planos-intro{grid-template-columns:1fr}
-  .plans{grid-template-columns:1fr;align-items:stretch}
-  .plan[data-nivel="3"]{margin-top:14px}
+  .plans{grid-template-columns:1fr;align-items:stretch;gap:34px}
+  .plan{padding:30px 24px 38px}
+  .plan[data-nivel="3"]{margin-top:6px}
 }
 
 /* ---------- contato: a frase ---------- */
@@ -341,13 +349,20 @@ h2 em{font-style:normal;color:#fff;background:#0a0a0a;padding:0 .14em;-webkit-bo
 .frase input{
   font:inherit;color:var(--river);background:transparent;border:0;outline:none;
   border-bottom:2px dashed rgba(10,10,10,.5);border-radius:0;
-  padding:0 .12em;min-width:2ch;max-width:86vw;text-align:center;transition:border-color .25s,background .25s;
+  padding:0 .14em;min-width:2ch;max-width:min(88vw,100%);text-align:center;transition:border-color .25s,background .25s;
 }
 .frase input:focus{border-bottom:2px solid var(--river);background:rgba(10,10,10,.07)}
 .frase input::placeholder{color:rgba(10,10,10,.42)}
 .frase input.err{border-bottom-color:#e0654f;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.plano-escolhido{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,5vh,44px);
+  background:#0a0a0a;color:#fff;border-radius:26px;padding:12px 12px 12px 20px;font-weight:700;font-size:14.5px;line-height:1.45}
+.plano-escolhido[hidden]{display:none}
+.plano-escolhido button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff}
+.plano-escolhido button:hover{background:rgba(255,255,255,.16)}
 .quero-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(34px,6vh,54px);align-items:center}
+.plano-escolhido + .quero-row{margin-top:22px}
 .quero-row .lbl{font-family:"JetBrains Mono";font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone3);margin-right:6px}
 .quero{
   font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:52px;
@@ -690,11 +705,13 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
           </ul>
           <div class="p-price">
             <span class="p-val"><strong>R$ 100</strong><span>/mês</span></span>
-            <button class="btn btn-line p-cta" data-plano="Essencial (R$ 100/mês)">Quero o Essencial</button>
+            <p class="p-cover">A mensalidade cobre <b>hospedagem, manutenção</b> e ajustes de texto, foto e horário.</p>
+            <button class="btn btn-line p-cta" data-plano="Essencial (R$ 100/mês)" data-quero="um site pro meu negócio">Quero o Essencial</button>
           </div>
         </article>
 
         <article class="plan rv d1" data-nivel="2">
+          <span class="p-flag p-flag--hot">Mais pedido</span>
           <span class="lvl" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="p-kicker">Nível 02 · presença que vende</span>
           <h3>Profissional</h3>
@@ -716,7 +733,8 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
           <div class="p-price">
             <span class="p-from">a partir de</span>
             <span class="p-val"><strong>R$ 180</strong><span>/mês</span></span>
-            <button class="btn btn-river p-cta" data-plano="Profissional (a partir de R$ 180/mês)">Quero o Profissional</button>
+            <p class="p-cover">A mensalidade cobre <b>hospedagem, manutenção e ajustes</b> — incluindo atualizar serviços, preços e fotos.</p>
+            <button class="btn btn-river p-cta" data-plano="Profissional (a partir de R$ 180/mês)" data-quero="agendamento ou catálogo pelo WhatsApp" data-quero-multi="agendamento pelo WhatsApp|um catálogo com pedido rápido">Quero o Profissional</button>
           </div>
         </article>
 
@@ -744,12 +762,13 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
           <div class="p-price">
             <span class="p-from">a partir de</span>
             <span class="p-val"><strong>R$ 300</strong><span>/mês</span></span>
-            <button class="btn p-cta" data-plano="Premium (a partir de R$ 300/mês)">Quero o Premium</button>
+            <p class="p-cover">A mensalidade cobre <b>hospedagem, manutenção e ajustes</b>, com prioridade e evolução contínua do visual.</p>
+            <button class="btn p-cta" data-plano="Premium (a partir de R$ 300/mês)" data-quero="site com agendamento e catálogo pelo WhatsApp">Quero o Premium</button>
           </div>
         </article>
       </div>
 
-      <p class="planos-note rv">Em qualquer plano, <b>a prévia vem antes e é sem compromisso</b>: você vê a cara do site funcionando no teu celular e só então decide. O valor final dos planos Profissional e Premium depende do tamanho do negócio — a gente fecha isso na conversa, sem surpresa.</p>
+      <p class="planos-note rv">A mensalidade não é aluguel de link: é o que mantém o site <b>no ar, atualizado e cuidado</b> — hospedagem, manutenção, ajustes e suporte direto comigo no WhatsApp. Em qualquer plano, <b>a prévia vem antes e é sem compromisso</b>: você vê a cara do site funcionando no teu celular e só então decide. O valor final dos planos Profissional e Premium depende do tamanho do negócio — a gente fecha isso na conversa, sem surpresa.</p>
     </div>
   </section>
 
@@ -765,6 +784,11 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
         <input id="negocio" type="text" autocomplete="organization" placeholder="teu negócio" aria-label="Nome do negócio">
         aqui em Cruzeiro do Sul e quero ver uma prévia sem compromisso.
       </p>
+
+      <div class="plano-escolhido" id="planoEscolhido" hidden>
+        <span id="planoEscolhidoTxt"></span>
+        <button type="button" id="planoClear">trocar</button>
+      </div>
 
       <div class="quero-row rv" role="group" aria-label="O que você quer">
         <span class="lbl">Quero</span>
@@ -951,10 +975,19 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
       quero = "um site pro meu negócio",
       plano = "";
 
+  var measureCtx = document.createElement("canvas").getContext("2d");
   function fitInput(el){
-    var len = Math.max(el.value.length, el.placeholder.length);
-    el.style.width = (len + 1.2) + "ch";
+    var cs = window.getComputedStyle(el);
+    measureCtx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    var text = el.value.length >= el.placeholder.length ? el.value : el.placeholder;
+    var w = measureCtx.measureText(text).width;
+    /* folga pro cursor e pro padding: nada de "Salão Juli" cortado */
+    el.style.width = Math.ceil(w + parseFloat(cs.fontSize) * .55 + 6) + "px";
   }
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ fitInput(nome); fitInput(negocio); });
+  }
+  window.addEventListener("resize", function(){ fitInput(nome); fitInput(negocio); });
   [nome, negocio].forEach(function(el){
     fitInput(el);
     el.addEventListener("input", function(){
@@ -972,10 +1005,32 @@ body.chrome-hidden .sticky-cta.show:focus-within{transform:translate(-50%,0);opa
   queroBtns.forEach(function(b){
     b.addEventListener("click", function(){ setQuero(b.dataset.val); });
   });
+  var planoBox = document.getElementById("planoEscolhido"),
+      planoTxt = document.getElementById("planoEscolhidoTxt");
+  document.getElementById("planoClear").addEventListener("click", function(){
+    plano = "";
+    planoBox.hidden = true;
+    note.innerHTML = "A frase vira mensagem pronta pro meu WhatsApp <b>68 99904-5477</b>. Você confere antes de enviar — nada vai sem você apertar o botão.";
+    note.classList.remove("warn");
+    document.getElementById("planos").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
   document.querySelectorAll("[data-plano]").forEach(function(btn){
     btn.addEventListener("click", function(){
       plano = btn.dataset.plano;
-      note.innerHTML = "Plano <b>" + plano + "</b> anotado na frase — completa teu nome e o negócio e manda.";
+      if(btn.dataset.queroMulti){
+        var vals = btn.dataset.queroMulti.split("|");
+        quero = btn.dataset.quero;
+        queroBtns.forEach(function(b){
+          b.setAttribute("aria-pressed", vals.indexOf(b.dataset.val) >= 0 ? "true" : "false");
+        });
+      } else if(btn.dataset.quero){
+        setQuero(btn.dataset.quero);
+      }
+      planoTxt.textContent = "Plano escolhido: " + plano;
+      planoBox.hidden = false;
+      note.innerHTML = btn.dataset.queroMulti
+        ? "Plano <b>" + plano + "</b> anotado — deixei <b>Agendamento</b> e <b>Catálogo</b> marcados: toca num deles pra escolher, ou deixa assim que a gente decide na conversa. Completa teu nome e o negócio e manda."
+        : "Plano <b>" + plano + "</b> anotado na frase, com o interesse já marcado aqui embaixo — completa teu nome e o negócio e manda.";
       note.classList.remove("warn");
       document.getElementById("contato").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
       setTimeout(function(){ nome.focus({preventScroll:true}); }, reduced ? 60 : 750);
