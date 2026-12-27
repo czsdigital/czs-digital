@@ -281,6 +281,9 @@ h2 em{font-style:normal;color:var(--paper);background:var(--ink);padding:0 .14em
 /* ---------- planos: quanto mais alto, mais premium ---------- */
 #planos{background:linear-gradient(180deg,var(--abyss),var(--deep) 55%,var(--abyss));overflow:clip}
 .planos-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,80px);align-items:end}
+/* respiro entre as linhas do título: a vírgula de "plano," não encosta
+   no destaque da linha de baixo e as letras ganham ar */
+.planos-intro h2{line-height:1.34}
 .planos-intro p{margin:0;color:var(--bone2);line-height:1.7;font-size:16.5px;max-width:30em}
 .planos-intro p b{color:var(--bone)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);
