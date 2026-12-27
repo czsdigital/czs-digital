@@ -228,6 +228,9 @@ h2 em{font-style:normal;color:var(--paper);background:var(--ink);padding:0 .14em
 
 /* ---------- o rio: processo ---------- */
 #rio{background:linear-gradient(180deg,var(--abyss),var(--deep) 45%,var(--abyss));overflow:clip}
+/* mesmo respiro do título dos planos: "Você só decide" não encosta
+   no destaque "depois de ver." da linha de baixo */
+#rio h2{line-height:1.34}
 .river-wrap{position:relative;margin-top:clamp(10px,3vh,30px)}
 .river-svg{position:absolute;left:50%;top:0;height:100%;width:220px;transform:translateX(-50%);pointer-events:none}
 .river-svg .bed{fill:none;stroke:rgba(var(--ink-rgb),.14);stroke-width:1.5;vector-effect:non-scaling-stroke}
